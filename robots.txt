@@ -1,0 +1,18 @@
+User-agent: *
+Disallow: /_forgot/id
+Disallow: /_register
+Disallow: /_login
+Disallow: /member/login
+Disallow: /member/join
+Disallow: /terms
+Disallow: /notice
+Disallow: /support
+Disallow: /lang
+Disallow: /contact
+Disallow: /privacy
+Disallow: /abuse
+
+Sitemap: https://www.mongsangviewstudio.com/user-sitemap
+#DaumWebMasterTool:4096ad0a2860e7c64b501e514a1e76e10eaf135f01b60dc61f96681b4ea0508a:MLx6cUM+3GJDByHUzIqSbw==
+
+Sitemap: https://www.mongsangviewstudio.com/sitemap.xml

@@ -1,0 +1,114 @@
+/* M.S.V STUDIO static migration enhancements (CTA, contact form, mobile quick CTA)
+   Loaded after the original stylesheets; does not override the original design. */
+
+.msv-cta {
+  margin: 0;
+  padding: 66px 20px 74px;
+  background: #111111;
+  color: #ffffff;
+  text-align: center;
+  font-family: 'Noto Sans KR', 'Nanum Gothic', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.msv-cta-inner { max-width: 780px; margin: 0 auto; }
+.msv-cta-eyebrow {
+  margin: 0 0 14px;
+  font-family: 'Lato', 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #a9a9a9;
+  text-transform: uppercase;
+}
+.msv-cta-title {
+  margin: 0 0 12px;
+  font-family: 'Nanum Square', 'Noto Sans KR', sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.msv-cta-desc {
+  margin: 0 0 30px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #c9c9c9;
+  word-break: keep-all;
+}
+.msv-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.msv-cta-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid #4a4a4a;
+  border-radius: 0;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.msv-cta-btn:hover, .msv-cta-btn:focus {
+  color: #111111;
+  background: #ffffff;
+  border-color: #ffffff;
+  text-decoration: none;
+}
+.msv-cta-btn--primary { color: #111111; background: #ffffff; border-color: #ffffff; }
+.msv-cta-btn--primary:hover, .msv-cta-btn--primary:focus { color: #ffffff; background: #111111; border-color: #ffffff; }
+.msv-cta-btn--ghost { border-color: transparent; color: #9c9c9c; padding-left: 8px; padding-right: 8px; }
+.msv-cta-btn--ghost:hover { background: transparent; color: #ffffff; border-color: transparent; text-decoration: underline; }
+
+@media only screen and (max-width: 767px) {
+  .msv-cta { padding: 46px 16px 86px; }
+  .msv-cta-title { font-size: 21px; }
+  .msv-cta-desc { font-size: 13px; margin-bottom: 22px; }
+  .msv-cta-actions { gap: 8px; }
+  .msv-cta-btn { padding: 11px 16px; font-size: 12.5px; flex: 1 1 auto; min-width: 130px; }
+  .msv-cta-btn--ghost { flex-basis: 100%; }
+}
+
+/* Mobile floating CTA (bottom-left) */
+.msv-mobile-cta {
+  display: none;
+  position: fixed;
+  left: 12px;
+  bottom: 14px;
+  z-index: 9990;
+  gap: 6px;
+}
+.msv-mobile-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: #111111;
+  border: 1px solid #111111;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.msv-mobile-cta a.msv-mobile-cta-kakao { background: #fee500; color: #191600; border-color: #fee500; }
+.msv-mobile-cta a:active { opacity: 0.85; }
+@media only screen and (max-width: 767px) {
+  .msv-mobile-cta { display: flex; }
+  body.msv-has-mobile-cta { padding-bottom: 58px; }
+}
+
+/* Reservation contact form */
+.msv-contact-form .msv-contact-status { margin-top: 16px; font-size: 14px; line-height: 1.65; }
+.msv-contact-form .msv-contact-status.is-ok { color: #17693a; }
+.msv-contact-form .msv-contact-status.is-err { color: #b3261e; }
+.msv-contact-form .msv-contact-status a { color: inherit; text-decoration: underline; }
+.msv-contact-form button.msv-contact-submit { cursor: pointer; border: 0; }
+.msv-contact-form button.msv-contact-submit[disabled] { opacity: .55; cursor: default; }
+.msv-contact-form .msv-contact-direct { margin-top: 16px; font-size: 13px; color: #6b6b6b; text-align: center; }
+.msv-contact-form .msv-contact-direct a { color: #111111; text-decoration: underline; }
+.msv-contact-form .msv-contact-direct .sep { margin: 0 6px; color: #bbbbbb; }
+.msv-contact-form .contact-privacy-area.contact-privacy-error .contact-privacy-agree { color: #b3261e; }
