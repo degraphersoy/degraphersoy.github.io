@@ -33,3 +33,28 @@ dialog.local-modal .lm-ok{display:block;margin:0 auto;min-width:250px;padding:12
   .userEL8180159 .ccol-xs-12 { width: 100% !important; float: none !important; }
   .userEL8180159 div.newtemp { margin-bottom: 0 !important; }
 }
+
+/* [CVR 2026-12-29] 전환율 개선: 클라이언트 신뢰 배지 + 모바일 하단 고정 문의 바 (PC 레이아웃 무변경) */
+.msv-trust-badge{padding:34px 24px 32px;border-top:1px solid #ececec;background:#fff;text-align:center}
+.msv-trust-line{margin:0 auto;max-width:1140px;font-family:'Noto Sans KR','Nanum Gothic',sans-serif;font-size:12px;line-height:1.9;letter-spacing:.02em;color:#8a8a8a;word-break:keep-all}
+.msv-trust-main{color:#161616;font-weight:500;letter-spacing:.14em;font-size:12.5px}
+.msv-trust-sep{color:#c4c4c4}
+.msv-trust-brands{color:#666}
+.msv-trust-note{color:#555}
+.msv-mfixed,.msv-mfixed-space{display:none}
+@media (max-width:768px){
+  .msv-trust-badge{padding:24px 18px 22px}
+  .msv-trust-line{font-size:11px;line-height:1.7}
+  .msv-trust-main{display:block;font-size:11px;letter-spacing:.12em;margin-bottom:3px}
+  .msv-trust-brands{display:block}
+  .msv-trust-note{display:block;margin-top:3px}
+  .msv-trust-sep{display:none}
+  body.msv-mfixed-on{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px)) !important}
+  .msv-mfixed-space{display:block;height:calc(56px + env(safe-area-inset-bottom,0px));width:100%}
+  .msv-mfixed{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9998;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid #e6e6e6;box-shadow:0 -4px 18px rgba(0,0,0,.10);font-family:'Noto Sans KR','Nanum Gothic',sans-serif}
+  .msv-mfixed a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:56px;font-size:14px;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:#161616}
+  .msv-mfixed a:active{opacity:.7}
+  .msv-mfixed a.msv-mfixed-k{background:#fff}
+  .msv-mfixed a.msv-mfixed-r{background:#161616;color:#fff}
+  .msv-mfixed a+a{border-left:1px solid #e6e6e6}
+}

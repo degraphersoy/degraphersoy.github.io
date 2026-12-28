@@ -113,4 +113,18 @@ if(send){
  }
 }
 
+
+// [CVR 2026-12-29] 전환율 개선: 모바일 하단 고정 문의 바 (Reservation 페이지 제외, CSS max-width 768px에서만 표시)
+if(base!=='Reservation'&&!document.querySelector('.msv-mfixed')){
+ const bar=document.createElement('div')
+ bar.className='msv-mfixed'
+ bar.setAttribute('role','navigation')
+ bar.setAttribute('aria-label','빠른 문의')
+ const res=name.endsWith('.mobile.html')?'Reservation.mobile.html':'Reservation.html'
+ bar.innerHTML='<a class="msv-mfixed-k" href="https://open.kakao.com/o/sk2XTpGe" target="_blank" rel="noopener">카카오톡 1:1 문의</a><a class="msv-mfixed-r" href="'+res+'">촬영 견적 문의</a>'
+ document.body.append(bar)
+ document.body.classList.add('msv-mfixed-on')
+ const sp=document.createElement('div');sp.className='msv-mfixed-space';sp.setAttribute('aria-hidden','true');(document.querySelector('.dsgn-body')||document.body).append(sp)
+}
+
 })()
