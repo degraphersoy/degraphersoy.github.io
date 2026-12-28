@@ -1,0 +1,27 @@
+#mobile-nav.local-open{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;transform:none!important;overflow:auto!important;width:85vw!important;background:white;z-index:150000!important;box-shadow:0 0 0 100vw #0006}
+#mobile-nav.local-open *{opacity:1!important}
+#mobile-nav.local-open ul.nav{display:block!important;margin:35px 0;padding-left:15px}
+#mobile-nav.local-open li{float:none!important}
+#mobile-nav.local-open a{display:block;padding:10px 15px;color:#222}
+#mobile-nav.local-open .dropdown-menu{display:none!important}
+#photo{padding:0;border:0;max-width:100vw;max-height:100dvh;background:transparent;overflow:hidden}
+#photo::backdrop{background:rgba(0,0,0,.91)}
+#photo img{max-height:90dvh;max-width:94vw;display:block;margin:auto;object-fit:contain}
+#photo button,#closemenu{position:fixed;background:#fff;color:#111;border:0;font-size:25px;padding:6px 12px;border-radius:24px;top:46%;z-index:150001}
+#closemenu{top:12px;right:8px}
+.local-answer{display:block!important;height:auto!important;overflow:visible!important}
+.local-answer img{max-width:100%}
+[hidden]{display:none!important}
+.quickmenu.mobile-real{position:fixed!important;right:12px!important;bottom:45px!important;top:auto!important;transform:none!important;z-index:9999;--quick-size:64px;--quick-space:10px;--quick-roundedge-per:.5;--icon-size:16px;--icon-bgcolor:#171717;--icon-color:white;--text-fsize:13px;--text-fname:"Noto Sans KR";--text-fweight:400;--text-fcolor:white}.quickmenu.mobile-real ul{display:flex;flex-direction:column;gap:10px;padding:0;margin:0}.quickmenu.mobile-real ul li.quickmenu-box{width:64px;height:64px;margin:0!important;border-radius:50%;background:#171717;list-style:none}.quickmenu.mobile-real .quickmenu-alink{display:flex;color:white}.quickmenu.mobile-real .quickmenu-icon svg{width:16px;height:16px;fill:#fff}.quickmenu.mobile-real .quickmenu-text{white-space:nowrap;width:auto!important}.dsgn-body{overflow-x:clip}
+dialog.screen{width:min(960px,95vw);border:none;padding:10px}dialog.screen iframe{width:100%;aspect-ratio:16/9;border:none}dialog.screen button{float:right}.screen::backdrop{background:#000b}.video-content video,.video-content a.localplay,.localplay img{width:100%;display:block;height:auto}.localplay{position:relative}.localplay:after{content:"▶";position:absolute;top:50%;left:50%;color:white;background:#111b;padding:10px 18px;transform:translate(-50%,-50%);border-radius:8px}.post-body img{max-width:100%;height:auto}.post-body{overflow-wrap:anywhere;margin:auto;padding:40px 15px;max-width:720px!important}@media(max-width:768px){.post-body{padding:40px 30px;max-width:740px!important}}.post-body .fr-dib{display:block;margin:5px auto}
+.quickmenu[data-device=mobile] .quickmenu-text{white-space:nowrap;width:auto!important}.video-content .localplay img{aspect-ratio:16/9;object-fit:contain}.video-content[style*="aspect-ratio"] .localplay img{aspect-ratio:1/.55}.video-content video{background:#111;aspect-ratio:16/9}.btn-box a{color:inherit}
+.dsgn-body .video-content video{opacity:1!important;visibility:visible!important;object-fit:contain}.video-content .localplay{overflow:hidden}.screen[open]{position:fixed;inset:0;margin:auto;max-height:95vh;z-index:2147483647;background:#fff;color:#222}.screen iframe{opacity:1!important}.screen:not([open]){display:none}
+.mobilepc_ch{display:none!important}
+
+dialog.local-modal{width:min(560px,92vw);border:none;padding:44px 32px 28px;background:#fff;color:#222;position:fixed;inset:0;margin:auto;max-height:90vh;overflow:auto;z-index:2147483647;font-family:'Noto Sans KR',sans-serif}
+dialog.local-modal::backdrop{background:rgba(0,0,0,.35)}
+dialog.local-modal .lm-x{position:absolute;top:12px;right:16px;border:0;background:none;font-size:26px;line-height:1;color:#333;cursor:pointer}
+dialog.local-modal .lm-text{text-align:center;font-size:16px;line-height:1.55;margin:28px 0 30px;white-space:pre-wrap}
+dialog.local-modal .lm-ok{display:block;margin:0 auto;min-width:250px;padding:12px 20px;background:#3d4550;color:#fff;border:0;font-size:15px;cursor:pointer}
+
+@font-face{font-family:'FontAwesome';src:url('assets/fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'),url('assets/fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype');font-weight:normal;font-style:normal}
