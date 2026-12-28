@@ -25,3 +25,11 @@ dialog.local-modal .lm-text{text-align:center;font-size:16px;line-height:1.55;ma
 dialog.local-modal .lm-ok{display:block;margin:0 auto;min-width:250px;padding:12px 20px;background:#3d4550;color:#fff;border:0;font-size:15px;cursor:pointer}
 
 @font-face{font-family:'FontAwesome';src:url('assets/fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'),url('assets/fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype');font-weight:normal;font-style:normal}
+
+/* [fix 2026-12-28] 모바일 ABOUT STUDIO: 이미지 float 해제 후 위-아래 배치 (PC 레이아웃 무변경) */
+@media (max-width: 768px) {
+  .userEL8180159 .image-wrap { float: none !important; display: block !important; width: 100% !important; margin: 0 0 22px !important; text-align: center !important; }
+  .userEL8180159 .image-wrap img { display: block !important; margin: 0 auto !important; max-width: 100% !important; max-height: 240px !important; height: auto !important; width: auto !important; }
+  .userEL8180159 .ccol-xs-12 { width: 100% !important; float: none !important; }
+  .userEL8180159 div.newtemp { margin-bottom: 0 !important; }
+}
