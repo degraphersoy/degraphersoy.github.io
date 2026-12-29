@@ -79,6 +79,7 @@ if(send){
  const note=document.createElement('p');note.setAttribute('role','status');send.after(note)
  const brand=q('[data-contact-firstname]'),person=q('[data-contact-lastname]'),phone=q('[data-contact-phone]'),email=q('[data-contact-email]'),message=q('[data-contact-message]'),consent=q('.contact-checkbox-text'),bot=q('.form-inline input[name="botcheck"]')
  const fields=[brand,person,phone,email,message,consent]
+ const rDate=q('[data-contact-date]'),rTime=q('[data-contact-timeslot]'),rRole=q('[data-contact-role]')
  fields.forEach(f=>f&&f.removeAttribute('required'))
  function popup(text){
   const d=document.createElement('dialog');d.className='local-modal'
@@ -102,13 +103,16 @@ if(send){
  busy=true;send.setAttribute('aria-disabled','true');note.textContent='접수 중입니다.'
  try{
  const b=brand.value.trim(),p=person.value.trim(),ph=phone.value.trim(),em=email.value.trim(),msg=message.value.trim()
- const payload={access_key:WEB3FORMS_ACCESS_KEY,subject:'[M.S.V STUDIO 문의] '+b+' / '+p,from_name:'M.S.V STUDIO 홈페이지',replyto:em,email:em,name:p+' ('+b+')',botcheck:!!(bot&&bot.checked),'브랜드명':b,'담당자 성함':p,'휴대폰 번호':ph||'미입력','이메일 주소':em,'촬영 문의 내용':msg,'개인정보 수집 및 이용 동의':consent.checked?'동의':'미동의'}
+ const payload={access_key:WEB3FORMS_ACCESS_KEY,subject:'[M.S.V STUDIO 문의] '+b+' / '+p,from_name:'M.S.V STUDIO 홈페이지',replyto:em,email:em,name:p+' ('+b+')',botcheck:!!(bot&&bot.checked),'브랜드명':b,'담당자 성함':p,'휴대폰 번호':ph||'미입력','이메일 주소':em,'희망 촬영일':(rDate&&rDate.value)||'미정','희망 시간대':(rTime&&rTime.value)||'미정','담당자 구분':(rRole&&rRole.value)||'미정','촬영 문의 내용':msg,'개인정보 수집 및 이용 동의':consent.checked?'동의':'미동의'}
  const r=await fetch(WEB3FORMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
  let a=null;try{a=await r.json()}catch{}
  if(!r.ok||!a||a.success!==true){note.textContent='';note.dataset.status='failed';popup(r.status===422?'입력한 연락처와 문의 내용을 확인해 주세요.':'접수 결과를 확인할 수 없습니다.');return}
  note.textContent='';note.dataset.status='sent'
  popup('메시지가 전송되었습니다.')
+ if(typeof window.gtag==='function'){window.gtag('event','reservation_inquiry',{method:'reservation_form',page_path:location.pathname});window.gtag('event','generate_lead',{method:'reservation_form',page_path:location.pathname})}
  fields.forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=f.defaultValue})
+ if(rDate)rDate.value='';if(rTime)rTime.value='';if(rRole)rRole.value=''
+ document.dispatchEvent(new CustomEvent('msv:reservation:reset'))
  }catch{note.textContent='';note.dataset.status='failed';popup('접수 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.')}finally{busy=false;send.removeAttribute('aria-disabled')}
  }
 }

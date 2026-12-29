@@ -1,0 +1,265 @@
+/* M.S.V STUDIO — Reservation shooting schedule calendar + reservation form fields
+   Loaded only on Reservation.html / Reservation.mobile.html (after restore.css). */
+
+.msv-schedule {
+  padding: 36px 24px 14px;
+  background: #fff;
+  color: #161616;
+  font-family: 'Noto Sans KR', 'Nanum Gothic', 'Malgun Gothic', sans-serif;
+  text-align: left;
+}
+.msv-schedule *,
+.msv-schedule *::before,
+.msv-schedule *::after { box-sizing: border-box; }
+
+.msv-sched-inner { max-width: 840px; margin: 0 auto; }
+
+.msv-sched-eyebrow {
+  margin: 0 0 10px;
+  padding: 0;
+  font-family: 'Lato', 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .3em;
+  line-height: 1.4;
+  color: #8a8a8a;
+}
+.msv-sched-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.msv-sched-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: 'Noto Sans KR', 'Nanum Gothic', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  color: #161616;
+}
+.msv-sched-sub {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8a8a8a;
+  text-align: right;
+  word-break: keep-all;
+}
+
+/* ---------- calendar ---------- */
+.msv-cal {
+  max-width: 840px;
+  margin: 0 auto;
+  border: 1px solid #e3e3e3;
+  background: #fff;
+}
+.msv-cal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #161616;
+}
+.msv-cal-nav {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #161616;
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.msv-cal-nav:disabled { color: #d0d0d0; cursor: default; }
+.msv-cal-label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  color: #161616;
+}
+.msv-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid #ececec;
+  background: #fafafa;
+}
+.msv-cal-weekdays span {
+  display: block;
+  padding: 7px 0;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  color: #8a8a8a;
+}
+.msv-cal-weekdays span:first-child { color: #c05a52; }
+.msv-cal-weekdays span:last-child { color: #5f6fa8; }
+
+.msv-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.msv-cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 62px;
+  margin: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  border-radius: 0;
+  background: #fff;
+  color: #161616;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: default;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+.msv-cal-cell:nth-child(7n) { border-right: 0; }
+.msv-cal-d { display: block; font-size: 14px; font-weight: 500; line-height: 1.2; }
+.msv-cal-st { display: block; font-size: 10px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+
+.msv-cal-cell.is-available { cursor: pointer; }
+.msv-cal-cell.is-available .msv-cal-st { color: #1c7a44; }
+.msv-cal-cell.is-available:hover,
+.msv-cal-cell.is-available:focus-visible {
+  background: #161616;
+  color: #fff;
+  outline: none;
+}
+.msv-cal-cell.is-available:hover .msv-cal-st,
+.msv-cal-cell.is-available:focus-visible .msv-cal-st { color: #9fe3b8; }
+
+.msv-cal-cell.is-booked { background: #f5f5f5; color: #b3b3b3; }
+.msv-cal-cell.is-booked .msv-cal-st { color: #b3b3b3; }
+.msv-cal-cell.is-closed { background: #fbfbfb; color: #c6c6c6; }
+.msv-cal-cell.is-closed .msv-cal-d { text-decoration: line-through; }
+.msv-cal-cell.is-closed .msv-cal-st { color: #c6c6c6; }
+.msv-cal-cell.is-off { background: #fff; color: #dcdcdc; }
+.msv-cal-cell.is-empty { background: #fcfcfc; }
+.msv-cal-cell.is-selected,
+.msv-cal-cell.is-selected:hover { background: #161616; color: #fff; }
+.msv-cal-cell.is-selected .msv-cal-st { color: #9fe3b8; }
+
+.msv-cal-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #666;
+}
+.msv-cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.msv-cal-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+}
+.msv-cal-legend .lg-available i { background: #1c7a44; border-color: #1c7a44; }
+.msv-cal-legend .lg-booked i { background: #b3b3b3; border-color: #b3b3b3; }
+.msv-cal-legend .lg-closed i { background: #dcdcdc; border-color: #dcdcdc; }
+
+.msv-cal-note {
+  max-width: 840px;
+  min-height: 20px;
+  margin: 10px auto 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: #555;
+  word-break: keep-all;
+}
+.msv-cal-note.is-active { color: #161616; font-weight: 500; }
+
+/* ---------- reservation extra fields ---------- */
+.msv-resv-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+.msv-resv-cell { min-width: 0; }
+.msv-resv-grid .input-line {
+  display: block;
+  width: 100% !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 1px solid #9e9e9e !important;
+  border-radius: 0 !important;
+  background-color: #fff !important;
+  color: #222 !important;
+  font-family: 'Noto Sans KR', 'Nanum Gothic', sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 46px !important;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.msv-resv-grid input[type="date"] { line-height: normal !important; }
+.msv-resv-grid select.msv-resv-select {
+  padding-right: 34px !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23161616' stroke-width='1.4' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 11px 7px;
+  cursor: pointer;
+}
+.msv-resv-grid .input-line:focus { outline: none; border-color: #161616 !important; }
+.msv-resv-help {
+  margin: 7px 0 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8a8a8a;
+  word-break: keep-all;
+}
+.msv-resv-row.msv-flash .msv-resv-grid .input-line {
+  animation: msvResvFlash 1.6s ease;
+}
+@keyframes msvResvFlash {
+  0% { border-color: #161616 !important; background-color: #f2f2f2 !important; }
+  100% { border-color: #9e9e9e !important; background-color: #fff !important; }
+}
+
+@media (max-width: 768px) {
+  .msv-sched-inner { max-width: none; }
+  .msv-schedule { padding: 18px 15px 8px; }
+  .msv-sched-head { flex-direction: column; align-items: flex-start; gap: 5px; margin-bottom: 14px; }
+  .msv-sched-title { font-size: 19px; }
+  .msv-sched-sub { text-align: left; line-height: 1.6; }
+  .msv-cal-cell { min-height: 52px; padding: 4px 1px; }
+  .msv-cal-d { font-size: 13px; }
+  .msv-cal-st { font-size: 9px; }
+  .msv-cal-legend { gap: 6px 12px; font-size: 10.5px; margin-top: 11px; }
+  .msv-cal-note { font-size: 11.5px; }
+  .msv-resv-grid { grid-template-columns: 1fr 1fr; }
+  .msv-resv-cell-date { grid-column: 1 / -1; }
+}

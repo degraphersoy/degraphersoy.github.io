@@ -86,7 +86,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="예약·광고 촬영 상담 문의 | M.S.V STUDIO(몽상뷰)"/>
 <meta name="twitter:description" content="M.S.V STUDIO(몽상뷰) 광고 촬영·브랜드 캠페인 촬영 예약 상담. 촬영 일정과 프로젝트 내용을 남겨주시면 담당자가 확인 후 연락드립니다."/>
-<meta name="twitter:image" content="https://www.mongsangviewstudio.com/static/0f683e3b48a52bf8eaccb0b6f7b255b7.jpeg"/><link rel="stylesheet" href="restore.css"><script defer src="restore.js"></script><script type="application/ld+json">
+<meta name="twitter:image" content="https://www.mongsangviewstudio.com/static/0f683e3b48a52bf8eaccb0b6f7b255b7.jpeg"/><link rel="stylesheet" href="restore.css"><script defer src="restore.js"></script><link rel="stylesheet" href="assets/css/msv-chat-widget.css"><script defer src="assets/js/msv-chat-widget.js"></script><link rel="stylesheet" href="assets/css/msv-reservation.css"><script defer src="assets/js/msv-reservation.js"></script><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": [
@@ -716,7 +716,20 @@
 </div>
 </div>
 </div>
-</div><div class="userEL15020707 el_1 element" data-blocklang="ko" data-captcha="false" data-case="contact37" data-el="el_1" data-feature="" data-id="15020707" data-mode="" data-msny="false" data-name="userEL15020707" data-overlap="0" data-pos="2" data-submit-ip-block="OFF" data-type="contact" data-type2="" data-width="0" style='font-family: "Noto Sans KR", "Nanum Gothic", "Nanum Gothic";'>
+</div><section class="msv-schedule" id="msv-schedule" aria-label="촬영 스케줄표">
+<div class="msv-sched-inner">
+<p class="msv-sched-eyebrow">SHOOTING SCHEDULE</p>
+<div class="msv-sched-head"><h2 class="msv-sched-title">촬영 스케줄표</h2><p class="msv-sched-sub">예약 가능한 날짜를 선택하시면 아래 예약 폼의 '희망 촬영일'에 자동으로 입력됩니다.</p></div>
+<div class="msv-cal" data-msv-cal>
+<div class="msv-cal-bar"><button type="button" class="msv-cal-nav" data-cal-prev aria-label="이전 달">‹</button><div class="msv-cal-label" data-cal-label>2026년 12월</div><button type="button" class="msv-cal-nav" data-cal-next aria-label="다음 달">›</button></div>
+<div class="msv-cal-weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<div class="msv-cal-grid" data-cal-grid role="group" aria-label="월간 촬영 스케줄"></div>
+</div>
+<div class="msv-cal-legend"><span class="lg-available"><i></i>예약 가능</span><span class="lg-booked"><i></i>마감 · 일정 있음</span><span class="lg-closed"><i></i>휴무</span></div>
+<p class="msv-cal-note" data-cal-msg role="status">날짜를 선택하시면 아래 예약 폼의 희망 촬영일에 자동으로 입력됩니다.</p>
+</div>
+</section>
+<div class="userEL15020707 el_1 element" data-blocklang="ko" data-captcha="false" data-case="contact37" data-el="el_1" data-feature="" data-id="15020707" data-mode="" data-msny="false" data-name="userEL15020707" data-overlap="0" data-pos="2" data-submit-ip-block="OFF" data-type="contact" data-type2="" data-width="0" style='font-family: "Noto Sans KR", "Nanum Gothic", "Nanum Gothic";'>
 <div class="container">
 <div class="row">
 <div class="col-xs-12 col-sm-12 col-md-12">
@@ -743,6 +756,16 @@
 <div class="form-group col-xs-12 col-sm-6 col-md-6 no-padding right">
 <label for="">이메일 주소</label><br/>
 <input class="form-control input-line" data-contact-email="" placeholder="" type="email"/>
+</div>
+
+<div class="form-group col-xs-12 col-sm-12 col-md-12 no-padding msv-resv-row">
+<label for="msv-resv-date">희망 촬영일</label><br/>
+<div class="msv-resv-grid">
+<div class="msv-resv-cell msv-resv-cell-date"><input class="form-control input-line" id="msv-resv-date" data-contact-date="" aria-label="희망 촬영일" type="date"/></div>
+<div class="msv-resv-cell"><select class="form-control input-line msv-resv-select" id="msv-resv-time" data-contact-timeslot="" aria-label="희망 시간대"><option value="">시간대 선택</option><option value="오전">오전</option><option value="오후">오후</option><option value="종일">종일</option></select></div>
+<div class="msv-resv-cell"><select class="form-control input-line msv-resv-select" id="msv-resv-role" data-contact-role="" aria-label="담당자 구분"><option value="">담당자 구분</option><option value="대표">대표</option><option value="마케터">마케터</option><option value="MD">MD</option><option value="에이전시">에이전시</option><option value="기타">기타</option></select></div>
+</div>
+<p class="msv-resv-help">달력에서 예약 가능한 날짜를 선택하시면 희망 촬영일에 자동으로 입력됩니다. 희망 시간대·담당자 구분은 선택 사항입니다.</p>
 </div>
 <div class="form-group col-xs-12 col-sm-12 col-md-12 no-padding">
 <label for="">촬영 문의 내용</label><br/>
