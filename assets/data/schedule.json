@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "timezone": "Asia/Seoul",
   "from": "2026-12-29",
   "to": "2027-02-28",
@@ -19,7 +19,7 @@
     "2027-01-10": "available",
     "2027-01-11": "available",
     "2027-01-12": "available",
-    "2027-01-13": "available",
+    "2027-01-13": "booked",
     "2027-01-14": "available",
     "2027-01-15": "available",
     "2027-01-16": "available",
