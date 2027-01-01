@@ -1,7 +1,8 @@
 /* M.S.V STUDIO — floating 1:1 chat widget (PC + mobile, all pages)
- * - Quick questions: 단가·패키지 / 예약 일정·절차 / 포트폴리오 PDF / 스튜디오·출장 / 1:1 상담
+ * - 2-step quick questions: ① 견적·패키지 / ② 예약·진행 (하위 질문) / ③ 포트폴리오 PDF / ④ 스튜디오·출장 / ⑤ 1:1 상담
  * - Keyword auto replies based on the facts published on mongsangviewstudio.com
  * - 1:1 consult form -> Web3Forms (msvstudio@naver.com) + GA4 (G-5ETD0NT2MQ)
+ *   GA4 events: msv_chat_open, msv_chat_quick, msv_chat_ask, msv_chat_consult_open, msv_chat_consult_submit, generate_lead
  */
 (function () {
   'use strict';
@@ -43,8 +44,14 @@
     } catch (e) {}
   }
 
+  // Shared trust/consult lines
+  var LINE_CONSULT = '아직 시안이나 예산이 정해지지 않으셔도 괜찮아요. 제품명·컷수·사용 목적·희망 납기만 알려 주시면, 메일로 방향과 예상 견적을 먼저 정리해 드립니다.';
+  var LINE_QUOTE = '모든 비용은 촬영 난이도·구성·컷 수에 따라 달라지며, 실제 상담 후 정확한 견적을 안내드립니다.';
+  var LINE_DIRECT = '상담한 작가가 직접 디렉팅하고, 마지막 보정까지 꼼꼼히 챙깁니다.';
+
   var ANSWER_PRICE =
-    '<h4>촬영 단가 · 패키지</h4>' +
+    '<h4>촬영 견적 · 패키지</h4>' +
+    '<p><b>공개 견적은 제품 촬영 기준</b>이며, <b>모델컷은 시안과 모델 인원수에 따라 추가 비용이 발생</b>합니다. 모델 촬영 시 <b>헤어 · 메이크업 · 의상 · 스타일리스트는 별도</b>입니다.</p>' +
     '<ul>' +
     '<li><b>시간제 (Hour / Day)</b><br>' +
     '2시간 700,000원 · 리터칭 4컷 / 원본 전체 제공<br>' +
@@ -54,7 +61,25 @@
     '<li><b>누끼컷</b><br>일반 60,000원/컷 · 유리·반사·제형 80,000원/컷 (리터칭 포함, PNG 전송)</li>' +
     '<li><b>숏츠 (10초 이내 · 9:16)</b><br>기획 350,000원~ · 촬영 450,000원~ · 편집 300,000원~</li>' +
     '</ul>' +
-    '<p>난이도에 따라 견적이 달라지며, 모든 견적은 부가세 별도입니다. 촬영 시안을 메일로 보내주시면 가장 합리적인 견적을 안내드립니다.</p>' +
+    '<p>' + LINE_QUOTE + '</p>' +
+    '<p><b>모델 섭외 기준</b> — 에이전시 소속 모델로 진행 시 별도 스튜디오 수수료는 없으며, 프리랜서 모델 섭외 대행 시 모델료의 10%가 별도로 발생합니다.</p>' +
+    '<p>모든 견적은 부가세 별도입니다.</p>' +
+    '<p>' + LINE_CONSULT + '</p>' +
+    '<p>아래 버튼에서 항목별로 더 자세히 확인하실 수 있어요.</p>' +
+    '<p>' + ext(URLS.price, '촬영 견적 페이지 전체 보기 →') + '</p>';
+
+  var ANSWER_PRICE_TIME =
+    '<h4>시간제 · 연출컷 견적</h4>' +
+    '<ul>' +
+    '<li><b>시간제 (Hour / Day)</b><br>' +
+    '2시간 700,000원 · 리터칭 4컷 / 원본 전체 제공<br>' +
+    'Half day 4시간 1,350,000원 · 리터칭 6컷 / 원본 전체 제공<br>' +
+    'Full day 8시간 2,600,000원 · 리터칭 12컷 / 원본 전체 제공</li>' +
+    '<li><b>컷당 연출컷</b><br>단품 120,000~250,000원 · 단체 3~4개 200,000~350,000원 · 5~8개 300,000원~ (리터칭 포함)</li>' +
+    '</ul>' +
+    '<p>공개 견적은 제품 촬영 기준이며, 모델컷은 시안과 모델 인원수에 따라 추가 비용이 발생합니다.</p>' +
+    '<p>' + LINE_QUOTE + ' (부가세 별도)</p>' +
+    '<p>' + LINE_CONSULT + '</p>' +
     '<p>' + ext(URLS.price, '촬영 견적 페이지 전체 보기 →') + '</p>';
 
   var ANSWER_SCHEDULE =
@@ -68,6 +93,19 @@
     '<li><b>최종 납품</b> — 고해상도 원본/웹용 파일 전달</li>' +
     '</ol>' +
     '<p>스케줄표는 참고용이며 일정은 상담 후 확정됩니다. 예약은 계약금(총액의 20%) 입금 시 확정됩니다.</p>' +
+    '<p>' + ext(URLS.reservation, '촬영 스케줄표 · 예약 문의 바로가기 →') + '</p>';
+
+  var ANSWER_BOOKING =
+    '<h4>예약 · 진행 안내</h4>' +
+    '<p>예약은 <b>계약금(총액의 20%) 입금 시 확정</b>됩니다. 모든 견적은 부가세 별도입니다.</p>' +
+    '<ol>' +
+    '<li><b>문의 · 견적</b> — 제품·레퍼런스 확인 및 영업일 기준 당일 견적 회신</li>' +
+    '<li><b>기획 · 시안</b> — 컨셉·소품·스튜디오 및 일정 확정</li>' +
+    '<li><b>본 촬영</b> — 현장 디렉팅 및 실시간 컷 확인</li>' +
+    '<li><b>셀렉 · 리터칭</b> — A컷 셀렉 후 하이엔드 보정 · 수정</li>' +
+    '<li><b>최종 납품</b> — 고해상도 원본/웹용 파일 전달</li>' +
+    '</ol>' +
+    '<p>아래 버튼에서 진행 절차·예약금·납품·리터칭·저작권을 항목별로 더 자세히 확인하실 수 있어요.</p>' +
     '<p>' + ext(URLS.reservation, '촬영 스케줄표 · 예약 문의 바로가기 →') + '</p>';
 
   var ANSWER_PDF =
@@ -100,7 +138,7 @@
     '<li>유리·반사·제형 누끼: <b>80,000원/컷</b> (리터칭 포함, PNG 파일 전송)</li>' +
     '<li>100컷 이상 대량 패키지 할인 — 별도 상담</li>' +
     '</ul>' +
-    '<p>누끼 촬영은 시간제(Day Pay) 견적이 적용되지 않습니다. 단 1개의 제품부터 촬영 가능하며, 제품 종류와 수량을 알려주시면 정확한 견적을 안내드립니다.</p>' +
+    '<p>누끼 촬영은 시간제(Day Pay) 견적이 적용되지 않습니다. 단 1개의 제품부터 촬영 가능하며, 제품 종류와 수량을 알려주시면 정확한 견적을 안내드립니다. (부가세 별도)</p>' +
     '<p>' + ext(URLS.price, '누끼 견적 자세히 보기 →') + '</p>';
 
   var ANSWER_COSMETICS =
@@ -121,19 +159,28 @@
     '<li><b>촬영만 진행 (편집 제외)</b>: 2장면 기준 1편당 350,000원 · 약 15~25초</li>' +
     '<li><b>편집</b>: 숏폼 1편당 150,000원~ · 롱폼 광고(1분 이상) 500,000원~</li>' +
     '</ul>' +
-    '<p>시안, 러닝타임, 모델 유/무, 촬영 장소를 알려주시면 별도로 견적을 안내드립니다.</p>' +
+    '<p>시안, 러닝타임, 모델 유/무, 촬영 장소를 알려주시면 별도로 견적을 안내드립니다. (부가세 별도)</p>' +
     '<p>' + ext(URLS.video, '영상 포트폴리오 보기 →') + ' · ' + ext(URLS.price, '촬영 견적 페이지 →') + '</p>';
 
   var ANSWER_RETOUCH =
-    '<h4>리터칭 · 보정</h4>' +
-    '<p>A컷 셀렉 후 하이엔드 보정 · 수정으로 진행하며, 사진 리터칭(보정) 기준 <b>2회 무료 수정</b>이 포함됩니다. (색감, 밝기, 먼지 제거, 피부 톤 정리 등)</p>' +
+    '<h4>리터칭 · 수정</h4>' +
+    '<p>' + LINE_DIRECT + '</p>' +
+    '<p>A컷 셀렉 후 하이엔드 보정 · 수정으로 진행하며, 사진 리터칭(보정) 기준 <b>2회 무료 수정</b>이 포함됩니다. (색감, 밝기, 먼지 제거, 피부 톤 정리 등 · 영상 편집 수정은 별도 기준)</p>' +
     '<p>시간제 견적에는 리터칭 컷수가 포함됩니다 — 2시간 4컷 / 4시간 6컷 / 8시간 12컷 (원본 전체 제공). 컷당 견적은 리터칭 포함 금액입니다.</p>' +
     '<p>' + ext(URLS.price, '촬영 견적 페이지 보기 →') + '</p>';
 
   var ANSWER_MODEL =
-    '<h4>모델 · 스타일리스트</h4>' +
-    '<p>협력 중인 모델 에이전시가 있어, 원하시는 스타일과 예산을 알려주시면 조건에 맞는 모델을 제안해드립니다. 헤어·메이크업, 스타일링까지 연계된 디렉팅이 가능하며, 모델 및 헤어/메이크업 섭외 비용은 촬영비와 별도입니다.</p>' +
-    '<p>제품 스타일링이 필요하신 경우에도 전문 스타일리스트 섭외와 연출 디렉팅을 제안드리고 있습니다.</p>';
+    '<h4>모델컷 · 모델 섭외 기준</h4>' +
+    '<p><b>공개 견적은 제품 촬영 기준</b>이며, <b>모델컷은 시안과 모델 인원수에 따라 추가 비용이 발생</b>합니다.</p>' +
+    '<ul>' +
+    '<li>모델 촬영 시 <b>헤어 · 메이크업 · 의상 · 스타일리스트는 별도</b>입니다.</li>' +
+    '<li><b>에이전시 소속 모델</b>로 진행 시 별도 스튜디오 수수료는 없습니다.</li>' +
+    '<li><b>프리랜서 모델 섭외 대행</b> 시 모델료의 <b>10%</b>가 별도로 발생합니다.</li>' +
+    '</ul>' +
+    '<p>' + LINE_QUOTE + '</p>' +
+    '<p>협력 중인 모델 에이전시가 있어 원하시는 스타일과 예산을 알려주시면 조건에 맞는 모델을 제안해 드립니다. 제품 스타일링이 필요하신 경우에도 전문 스타일리스트 섭외와 연출 디렉팅을 제안드리고 있습니다.</p>' +
+    '<p>' + LINE_CONSULT + '</p>' +
+    '<p>' + ext(URLS.price, '촬영 견적 페이지 보기 →') + ' · ' + ext(URLS.faq, '화장품 촬영 FAQ 보기 →') + '</p>';
 
   var ANSWER_RENTAL =
     '<h4>스튜디오 대관(렌탈)</h4>' +
@@ -142,6 +189,7 @@
 
   var ANSWER_PROCESS =
     '<h4>촬영 진행 프로세스</h4>' +
+    '<p>' + LINE_DIRECT + '</p>' +
     '<ol>' +
     '<li><b>문의 · 견적</b> — 제품·레퍼런스 확인 및 영업일 기준 당일 견적 회신</li>' +
     '<li><b>기획 · 시안</b> — 컨셉·소품·스튜디오 및 일정 확정</li>' +
@@ -150,6 +198,39 @@
     '<li><b>최종 납품</b> — 고해상도 원본/웹용 파일 전달</li>' +
     '</ol>';
 
+  var ANSWER_DEPOSIT =
+    '<h4>예약금 · 결제</h4>' +
+    '<ul>' +
+    '<li><b>예약금</b> — 예약은 계약금(총액의 20%) 입금 시 확정됩니다.</li>' +
+    '<li><b>부가세</b> — 모든 견적은 부가세 별도입니다.</li>' +
+    '<li><b>세금계산서</b> — 전자세금계산서 발행이 가능합니다. 사업자등록증을 전달해주시면 결제 후 발행해드립니다.</li>' +
+    '</ul>' +
+    '<p>상담 후 일정 확정 및 견적서를 안내드립니다.</p>' +
+    '<p>' + ext(URLS.reservation, '촬영 스케줄표 · 예약 문의 →') + '</p>';
+
+  var ANSWER_DELIVERY =
+    '<h4>납품 · 원본</h4>' +
+    '<ul>' +
+    '<li><b>원본 전체 제공</b> — 촬영 당일 찍은 모든 사진의 원본 파일(RAW 또는 고해상도 JPG)을 편집·선별 없이 전량 제공합니다.</li>' +
+    '<li><b>납품 형태</b> — 고해상도 이미지 또는 영상 파일을 구글 클라우드 링크로 전달합니다.</li>' +
+    '<li><b>납품 기간</b> — 비대면 촬영 시 제품 수령 후 영업일 기준 2~3일 이내 납품됩니다. (수량과 난이도에 따라 편차 발생 가능)</li>' +
+    '<li><b>비대면 촬영</b> — 제품을 택배로 보내주시면 촬영을 진행합니다.</li>' +
+    '</ul>' +
+    '<p>일정이 급하신 경우 희망 납기를 알려 주시면 가능한 일정 기준으로 안내드립니다.</p>';
+
+  var ANSWER_LEGAL =
+    '<h4>저작권 · 세금계산서</h4>' +
+    '<ul>' +
+    '<li><b>저작권</b> — 촬영 결과물은 클라이언트가 상업적 용도로 자유롭게 사용하실 수 있습니다. 포트폴리오 활용을 원치 않으시면 미리 말씀해 주시면 비공개로 진행합니다.</li>' +
+    '<li><b>세금계산서</b> — 전자세금계산서 발행이 가능합니다. 사업자등록증을 전달해주시면 결제 후 발행해드립니다.</li>' +
+    '</ul>';
+
+  var ANSWER_URGENT =
+    '<h4>급한 일정 · 빠른 납품</h4>' +
+    '<p>일정이 급하시면 촬영 스케줄표에서 예약 가능한 날짜를 먼저 확인해 주세요. 희망 납기와 사용 목적을 알려 주시면 가능한 일정 기준으로 안내드립니다.</p>' +
+    '<p>비대면 촬영은 제품 수령 후 영업일 기준 2~3일 이내 납품됩니다. (수량과 난이도에 따라 편차 발생 가능)</p>' +
+    '<p>' + ext(URLS.reservation, '촬영 스케줄표 확인 →') + ' · <a href="tel:01028557609">010-2855-7609</a> · ' + ext(URLS.kakao, '카카오톡 1:1 문의') + '</p>';
+
   var ANSWER_CONTACT =
     '<h4>상담 · 연락처</h4>' +
     '<ul>' +
@@ -157,6 +238,7 @@
     '<li>이메일 <a href="mailto:msvstudio@naver.com">msvstudio@naver.com</a></li>' +
     '<li>' + ext(URLS.kakao, '카카오톡 오픈채팅 1:1 문의') + '</li>' +
     '</ul>' +
+    '<p>' + LINE_CONSULT + '</p>' +
     '<p>아래 <b>1:1 바로 상담 남기기</b>를 눌러 이름 · 연락처 · 문의 내용을 남겨주시면 담당자가 확인 후 연락드립니다.</p>';
 
   var ANSWER_COPYRIGHT =
@@ -167,11 +249,6 @@
     '<h4>세금계산서</h4>' +
     '<p>전자세금계산서 발행이 가능합니다. 사업자등록증을 전달해주시면 결제 후 발행해드립니다.</p>';
 
-  var ANSWER_DEPOSIT =
-    '<h4>예약금 · 예약 확정</h4>' +
-    '<p>예약은 계약금(총액의 20%) 입금 시 확정됩니다. 상담 후 일정 확정 및 견적서를 안내드립니다.</p>' +
-    '<p>' + ext(URLS.reservation, '촬영 스케줄표 · 예약 문의 →') + '</p>';
-
   var ANSWER_VISIT =
     '<h4>출장 촬영</h4>' +
     '<p>야외, 브랜드 매장, 사무실 등 원하는 장소로 출장 촬영이 가능합니다. 촬영 장소는 클라이언트 측에서 사전에 확보해 주셔야 하며, 서울 외 지역은 출장비 150,000~300,000원이 별도로 발생합니다. 장소 환경과 촬영 조건에 따라 장비 구성과 인원 조정이 필요할 수 있습니다.</p>';
@@ -179,22 +256,25 @@
   var ANSWER_FALLBACK =
     '<h4>문의하신 내용을 바로 찾지 못했어요.</h4>' +
     '<p>아래 빠른 질문을 눌러보시거나, <b>1:1 바로 상담 남기기</b>로 내용을 남겨주시면 담당자가 확인 후 영업일 기준으로 답변드립니다.</p>' +
+    '<p>' + LINE_CONSULT + '</p>' +
     '<p>전화 <a href="tel:01028557609">010-2855-7609</a> · ' + ext(URLS.kakao, '카카오톡 1:1 문의') + '</p>';
 
   // Order matters: more specific keywords first.
   var RULES = [
     { key: 'nukki', words: ['누끼', '배경제거', '배경 제거', 'png'], answer: ANSWER_NUKKI },
-    { key: 'cosmetics', words: ['화장품', '뷰티', '제형', '스킨', '세럼', '크림', '코스메틱'], answer: ANSWER_COSMETICS },
+    { key: 'model', words: ['모델', '섭외', '스타일리스트', '헤어', '메이크업', '의상', '에이전시', '프리랜서', '수수료'], answer: ANSWER_MODEL },
     { key: 'video', words: ['영상', '숏츠', '쇼츠', '릴스', '유튜브', '편집', '필름', '동영상'], answer: ANSWER_VIDEO },
     { key: 'retouch', words: ['리터칭', '보정', '수정', '리터치'], answer: ANSWER_RETOUCH },
     { key: 'rental', words: ['대관', '렌탈', '공간'], answer: ANSWER_RENTAL },
-    { key: 'model', words: ['모델', '섭외', '스타일리스트', '헤어', '메이크업'], answer: ANSWER_MODEL },
-    { key: 'visit', words: ['출장', '방문 촬영'], answer: ANSWER_VISIT },
+    { key: 'visit', words: ['출장', '방문 촬영', '출장비'], answer: ANSWER_VISIT },
+    { key: 'delivery', words: ['원본', '납품', '기간', '택배', '비대면', '제품 보내', '제품보내'], answer: ANSWER_DELIVERY },
+    { key: 'urgent', words: ['급한', '급해', '급하게', '빠른 납품', '급행'], answer: ANSWER_URGENT },
     { key: 'pdf', words: ['포트폴리오', 'pdf', '피디에프', '자료', '카탈로그'], answer: ANSWER_PDF },
-    { key: 'deposit', words: ['예약금', '계약금', '입금'], answer: ANSWER_DEPOSIT },
-    { key: 'price', words: ['견적', '가격', '단가', '비용', '얼마', '요금', '패키지', '컷당', '시급'], answer: ANSWER_PRICE },
+    { key: 'deposit', words: ['예약금', '계약금', '입금', '결제'], answer: ANSWER_DEPOSIT },
+    { key: 'price', words: ['견적', '가격', '단가', '비용', '얼마', '요금', '패키지', '컷당', '시급', '부가세', 'vat'], answer: ANSWER_PRICE },
     { key: 'schedule', words: ['일정', '예약', '가능한 날', '가능일', '스케줄', '달력', '날짜'], answer: ANSWER_SCHEDULE },
     { key: 'process', words: ['절차', '프로세스', '진행', '순서', '단계'], answer: ANSWER_PROCESS },
+    { key: 'cosmetics', words: ['화장품', '뷰티', '제형', '스킨', '세럼', '크림', '코스메틱'], answer: ANSWER_COSMETICS },
     { key: 'location', words: ['위치', '주소', '주차', '오시는', '오시는길', '찾아', '약도', '스튜디오'], answer: ANSWER_STUDIO },
     { key: 'copyright', words: ['저작권', '초상권', '사용권'], answer: ANSWER_COPYRIGHT },
     { key: 'invoice', words: ['세금계산서', '계산서', '현금영수증'], answer: ANSWER_INVOICE },
@@ -206,19 +286,40 @@
     for (var i = 0; i < RULES.length; i++) {
       var r = RULES[i];
       for (var j = 0; j < r.words.length; j++) {
-        if (t.indexOf(r.words[j].toLowerCase()) !== -1) return r;
+        var w = r.words[j].toLowerCase();
+        if (t.indexOf(w) !== -1) return { key: r.key, word: w, answer: r.answer };
       }
     }
     return null;
   }
 
+  // 1단계: 대주제 5개
   var QUICK = [
-    { q: 'price', label: '① 촬영 단가·패키지 안내', answer: ANSWER_PRICE },
-    { q: 'schedule', label: '② 예약 가능 일정·진행 절차', answer: ANSWER_SCHEDULE },
-    { q: 'pdf', label: '③ 포트폴리오 PDF 안내', answer: ANSWER_PDF },
-    { q: 'studio', label: '④ 스튜디오·출장 안내', answer: ANSWER_STUDIO },
+    { q: 'price', label: '① 견적·패키지', answer: ANSWER_PRICE, sub: 'price' },
+    { q: 'booking', label: '② 예약·진행', answer: ANSWER_BOOKING, sub: 'booking' },
+    { q: 'pdf', label: '③ 포트폴리오 PDF', answer: ANSWER_PDF },
+    { q: 'studio', label: '④ 스튜디오·출장', answer: ANSWER_STUDIO },
     { q: 'consult', label: '⑤ 1:1 바로 상담 남기기', answer: null }
   ];
+
+  // 2단계: 대주제별 세부 질문
+  var SUB_QUICK = {
+    price: [
+      { q: 'price_time', label: '시간제·연출컷', answer: ANSWER_PRICE_TIME },
+      { q: 'nukki', label: '누끼컷', answer: ANSWER_NUKKI },
+      { q: 'model', label: '모델컷·섭외 기준', answer: ANSWER_MODEL },
+      { q: 'video', label: '영상·숏츠', answer: ANSWER_VIDEO },
+      { q: 'rental', label: '대관', answer: ANSWER_RENTAL },
+      { q: 'visit', label: '출장비', answer: ANSWER_VISIT }
+    ],
+    booking: [
+      { q: 'process', label: '진행 절차', answer: ANSWER_PROCESS },
+      { q: 'deposit', label: '예약금·결제', answer: ANSWER_DEPOSIT },
+      { q: 'delivery', label: '납품·원본', answer: ANSWER_DELIVERY },
+      { q: 'retouch', label: '리터칭·수정', answer: ANSWER_RETOUCH },
+      { q: 'legal', label: '저작권·세금계산서', answer: ANSWER_LEGAL }
+    ]
+  };
 
   function el(tag, cls, html) {
     var n = document.createElement(tag);
@@ -257,7 +358,7 @@
       '<div class="msv-chat-body"><div class="msv-chat-msgs" aria-live="polite"></div></div>' +
       '<div class="msv-chat-quick" role="group" aria-label="빠른 질문"></div>' +
       '<form class="msv-chat-ask" novalidate>' +
-      '<input type="text" name="ask" autocomplete="off" maxlength="200" placeholder="궁금한 내용을 입력해 주세요 (예: 누끼 견적)" aria-label="질문 입력"/>' +
+      '<input type="text" name="ask" autocomplete="off" maxlength="200" placeholder="궁금한 내용을 입력해 주세요 (예: 모델컷 섭외 기준)" aria-label="질문 입력"/>' +
       '<button type="submit">전송</button>' +
       '</form>';
 
@@ -273,23 +374,6 @@
     var closeBtn = panel.querySelector('.msv-chat-close');
     var greeted = false;
     var openedOnce = false;
-
-    QUICK.forEach(function (item) {
-      var b = el('button', 'msv-chat-q');
-      b.type = 'button';
-      b.dataset.q = item.q;
-      b.textContent = item.label;
-      b.addEventListener('click', function () {
-        track('chat_quick_question', { question: item.q });
-        addUser(item.label);
-        if (item.q === 'consult') {
-          openConsultForm();
-        } else {
-          addBot(item.answer);
-        }
-      });
-      quick.appendChild(b);
-    });
 
     function scrollBottom() {
       body.scrollTop = body.scrollHeight;
@@ -308,20 +392,75 @@
       return n;
     }
 
+    function clearQuick() {
+      while (quick.firstChild) quick.removeChild(quick.firstChild);
+    }
+
+    function makeQuickBtn(item, level) {
+      var b = el('button', 'msv-chat-q');
+      b.type = 'button';
+      b.dataset.q = item.q;
+      b.textContent = item.label;
+      b.addEventListener('click', function () {
+        track('msv_chat_quick', { level: level, question: item.q, label: item.label });
+        addUser(item.label);
+        if (item.q === 'consult') {
+          openConsultForm();
+          return;
+        }
+        addBot(item.answer);
+        if (item.sub) showSubQuick(item.sub);
+      });
+      return b;
+    }
+
+    function showMainQuick() {
+      clearQuick();
+      QUICK.forEach(function (item) {
+        quick.appendChild(makeQuickBtn(item, 'main'));
+      });
+      quick.scrollTop = 0;
+    }
+
+    function showSubQuick(key) {
+      var subs = SUB_QUICK[key];
+      if (!subs) {
+        showMainQuick();
+        return;
+      }
+      clearQuick();
+      var back = el('button', 'msv-chat-q msv-chat-q-back');
+      back.type = 'button';
+      back.dataset.q = 'back';
+      back.textContent = '← 전체 질문';
+      back.addEventListener('click', function () {
+        track('msv_chat_quick', { level: 'back', question: 'back', label: '전체 질문' });
+        showMainQuick();
+      });
+      quick.appendChild(back);
+      subs.forEach(function (item) {
+        quick.appendChild(makeQuickBtn(item, 'sub'));
+      });
+      quick.scrollTop = 0;
+    }
+
+    showMainQuick();
+
     var consultForm = null;
     function openConsultForm() {
       if (consultForm && document.body.contains(consultForm)) {
         consultForm.scrollIntoView({ block: 'nearest' });
         return;
       }
-      track('chat_consult_open');
+      track('msv_chat_consult_open');
       consultForm = el('form', 'msv-chat-form');
       consultForm.noValidate = true;
       consultForm.innerHTML =
         '<p class="msv-chat-form-title">1:1 바로 상담 남기기</p>' +
+        '<p class="msv-chat-form-intro">' + LINE_CONSULT + '</p>' +
         '<label class="msv-chat-field"><span>이름 *</span><input type="text" name="name" autocomplete="name" maxlength="60" placeholder="성함 또는 담당자명"/></label>' +
         '<label class="msv-chat-field"><span>연락처 / 이메일 *</span><input type="text" name="contact" autocomplete="email" maxlength="120" placeholder="010-0000-0000 또는 이메일"/></label>' +
-        '<label class="msv-chat-field"><span>문의 내용 *</span><textarea name="message" rows="3" maxlength="2000" placeholder="제품 종류·수량, 원하는 컷, 희망 일정 등을 적어주세요"></textarea></label>' +
+        '<label class="msv-chat-field"><span>문의 내용 *</span><textarea name="message" rows="3" maxlength="2000" placeholder="제품명 · 컷수 · 사용 목적 · 희망 납기를 적어주세요 (예: 앰플, 연출 15컷, 상세페이지용, 1월 둘째 주 희망)"></textarea></label>' +
         '<button type="submit" class="msv-chat-form-submit">상담 접수하기</button>' +
         '<p class="msv-chat-form-note">접수된 내용은 msvstudio@naver.com으로 전달됩니다.</p>' +
         '<p class="msv-chat-form-status" role="status"></p>';
@@ -379,7 +518,7 @@
           fName.value = '';
           fContact.value = '';
           fMessage.value = '';
-          track('chat_consult_submit', { method: 'chat_widget' });
+          track('msv_chat_consult_submit', { method: 'chat_widget' });
           track('generate_lead', { method: 'chat_widget' });
           scrollBottom();
         }).catch(function () {
@@ -400,12 +539,13 @@
         greeted = true;
         addBot(
           '<h4>안녕하세요, M.S.V STUDIO입니다.</h4>' +
-          '<p>아래 빠른 질문을 누르거나 궁금한 내용을 입력해 주세요.<br>상담을 남겨주시면 담당자가 확인 후 영업일 기준으로 답변드립니다.</p>'
+          '<p>아래 빠른 질문을 누르거나 궁금한 내용을 입력해 주세요.<br>상담을 남겨주시면 담당자가 확인 후 영업일 기준으로 답변드립니다.</p>' +
+          '<p>' + LINE_CONSULT + '</p>'
         );
       }
       if (!openedOnce) {
         openedOnce = true;
-        track('chat_open', { method: 'floating_button' });
+        track('msv_chat_open', { method: 'floating_button' });
       }
       scrollBottom();
       if (!MOBILE.matches) {
@@ -434,7 +574,7 @@
       askInput.value = '';
       addUser(text);
       var hit = findAnswer(text);
-      track('chat_keyword_question', { intent: hit ? hit.key : 'fallback' });
+      track('msv_chat_ask', { intent: hit ? hit.key : 'fallback', keyword: hit ? hit.word : '' });
       addBot(hit ? hit.answer : ANSWER_FALLBACK);
     });
   }
