@@ -1,5 +1,5 @@
-/* M.S.V STUDIO — floating 1:1 chat widget (PC + mobile, all pages)
- * - 2-step quick questions: ① 견적·패키지 / ② 예약·진행 (하위 질문) / ③ 포트폴리오 PDF / ④ 스튜디오·출장 / ⑤ 1:1 상담
+/* M.S.V STUDIO — floating AI 빠른 상담 chat widget (PC + mobile, all pages)
+ * - 2-step quick questions: ① 견적·패키지 / ② 예약·진행 (하위 질문) / ③ 포트폴리오 PDF / ④ 스튜디오·출장 / ⑤ AI 빠른 상담
  * - Keyword auto replies based on the facts published on mongsangviewstudio.com
  * - 1:1 consult form -> Web3Forms (msvstudio@naver.com) + GA4 (G-5ETD0NT2MQ)
  *   GA4 events: msv_chat_open, msv_chat_quick, msv_chat_ask, msv_chat_consult_open, msv_chat_consult_submit, generate_lead
@@ -22,7 +22,7 @@
     cosmetics: ORIGIN + 'Cosmetics.html',
     video: ORIGIN + 'Video.html',
     contact: ORIGIN + '▶-CONTACT-US.html',
-    kakao: 'https://open.kakao.com/o/sk2XTpGe',
+    kakao: 'https://pf.kakao.com/_ctRxan',
     pdfBeauty: ORIGIN + 'assets/pdf/Soyoung_Han_Beauty_web.pdf',
     pdfFashion: 'https://drive.google.com/file/d/1r2qkb0yQdI4ILAmp3W5Zb2f8xbm3W2UQ/view?usp=drivesdk',
     pdfFood: 'https://drive.google.com/file/d/1b32-F9ptoTuJxtq13LPeLFUq6PSJHD33/view?usp=drivesdk',
@@ -236,7 +236,7 @@
     '<ul>' +
     '<li>전화 <a href="tel:01028557609">010-2855-7609</a></li>' +
     '<li>이메일 <a href="mailto:msvstudio@naver.com">msvstudio@naver.com</a></li>' +
-    '<li>' + ext(URLS.kakao, '카카오톡 오픈채팅 1:1 문의') + '</li>' +
+    '<li>' + ext(URLS.kakao, '카카오톡 채널 1:1 문의') + '</li>' +
     '</ul>' +
     '<p>' + LINE_CONSULT + '</p>' +
     '<p>아래 <b>1:1 바로 상담 남기기</b>를 눌러 이름 · 연락처 · 문의 내용을 남겨주시면 담당자가 확인 후 연락드립니다.</p>';
@@ -336,23 +336,23 @@
 
     var fab = el('button', 'msv-chat-fab');
     fab.type = 'button';
-    fab.setAttribute('aria-label', '1:1 채팅 상담 열기');
+    fab.setAttribute('aria-label', 'AI 빠른 상담 열기');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'msv-chat-panel');
     fab.innerHTML =
       '<svg class="msv-chat-fab-chat-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.3 2.8 5.7-.1 1-.5 2.2-1.2 3.1-.2.3.1.7.5.6 1.6-.3 3.1-1 4.2-1.8 .9.2 1.8.4 2.7.4 5.1 0 9-3.6 9-8s-3.9-8-9-8zm-3.4 9.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm3.4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm3.4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg>' +
       '<svg class="msv-chat-fab-close-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 1 0-1.4 1.4l4.9 4.9-4.9 4.9a1 1 0 1 0 1.4 1.4l4.9-4.9 4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4z"/></svg>' +
-      '<span>1:1 상담</span>';
+      '<span>AI 빠른 상담</span>';
 
     var panel = el('section', 'msv-chat-panel');
     panel.id = 'msv-chat-panel';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'false');
-    panel.setAttribute('aria-label', 'M.S.V STUDIO 1:1 상담');
+    panel.setAttribute('aria-label', 'M.S.V STUDIO AI 빠른 상담');
     panel.hidden = true;
     panel.innerHTML =
       '<header class="msv-chat-head">' +
-      '<div class="msv-chat-head-txt"><p class="msv-chat-eyebrow">M.S.V STUDIO</p><h3 class="msv-chat-title">1:1 상담</h3></div>' +
+      '<div class="msv-chat-head-txt"><p class="msv-chat-eyebrow">M.S.V STUDIO</p><h3 class="msv-chat-title">AI 빠른 상담</h3></div>' +
       '<button type="button" class="msv-chat-close" aria-label="채팅 닫기">×</button>' +
       '</header>' +
       '<div class="msv-chat-body"><div class="msv-chat-msgs" aria-live="polite"></div></div>' +
@@ -491,7 +491,7 @@
         status.textContent = '접수 중입니다...';
         var payload = {
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: '[M.S.V STUDIO 1:1 상담] ' + name,
+          subject: '[M.S.V STUDIO AI 빠른 상담] ' + name,
           from_name: 'M.S.V STUDIO 홈페이지 챗 상담',
           botcheck: false,
           '이름': name,
@@ -534,7 +534,7 @@
       root.classList.add('is-open');
       panel.hidden = false;
       fab.setAttribute('aria-expanded', 'true');
-      fab.setAttribute('aria-label', '1:1 채팅 상담 닫기');
+      fab.setAttribute('aria-label', 'AI 빠른 상담 닫기');
       if (!greeted) {
         greeted = true;
         addBot(
@@ -556,7 +556,7 @@
       root.classList.remove('is-open');
       panel.hidden = true;
       fab.setAttribute('aria-expanded', 'false');
-      fab.setAttribute('aria-label', '1:1 채팅 상담 열기');
+      fab.setAttribute('aria-label', 'AI 빠른 상담 열기');
     }
 
     fab.addEventListener('click', function () {

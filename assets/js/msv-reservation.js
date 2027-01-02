@@ -234,7 +234,7 @@
       .catch(function () {
         if (label) label.textContent = '스케줄';
         grid.innerHTML = '';
-        setNote('스케줄을 불러오지 못했습니다. 아래 예약 폼 또는 1:1 상담으로 문의해 주세요.', false);
+        setNote('스케줄을 불러오지 못했습니다. 아래 예약 폼 또는 AI 빠른 상담으로 문의해 주세요.', false);
       });
   }
 
